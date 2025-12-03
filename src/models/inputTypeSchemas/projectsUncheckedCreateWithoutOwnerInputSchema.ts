@@ -1,0 +1,17 @@
+import type { Prisma } from './path/to/prisma/client';
+
+import { z } from 'zod';
+import { boardsUncheckedCreateNestedManyWithoutProjectInputSchema } from './boardsUncheckedCreateNestedManyWithoutProjectInputSchema';
+
+export const projectsUncheckedCreateWithoutOwnerInputSchema: z.ZodType<Prisma.projectsUncheckedCreateWithoutOwnerInput> = z.strictObject({
+  id: z.uuid().optional(),
+  name: z.string(),
+  description: z.string().optional().nullable(),
+  status: z.string().optional(),
+  createdAt: z.coerce.date().optional(),
+  updatedAt: z.coerce.date().optional(),
+  deletedAt: z.coerce.date().optional().nullable(),
+  boards: z.lazy(() => boardsUncheckedCreateNestedManyWithoutProjectInputSchema).optional(),
+});
+
+export default projectsUncheckedCreateWithoutOwnerInputSchema;

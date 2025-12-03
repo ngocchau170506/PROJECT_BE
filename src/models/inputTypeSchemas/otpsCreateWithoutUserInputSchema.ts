@@ -1,0 +1,11 @@
+import type { Prisma } from './path/to/prisma/client';
+
+import { z } from 'zod';
+
+export const otpsCreateWithoutUserInputSchema: z.ZodType<Prisma.otpsCreateWithoutUserInput> = z.strictObject({
+  id: z.uuid().optional(),
+  otp: z.string(),
+  expiresAt: z.coerce.date(),
+});
+
+export default otpsCreateWithoutUserInputSchema;
